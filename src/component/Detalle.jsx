@@ -16,6 +16,11 @@ const Detalle  = ({ usuario, textoGuardado }) => {
       <p>Apellido:{usuario.lastName}</p>
       <p>Edad:{usuario.age}</p>
       <p>Email:{usuario.email}</p>
+       <img src={usuario.image} alt={usuario.firstName} width="150"/> 
+      <p>Telefono:{usuario.phone}</p>
+      <p>Ciudad:{usuario.address.city}</p>
+      
+
 
       
     </div>

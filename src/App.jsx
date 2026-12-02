@@ -20,7 +20,7 @@ const App = () => {
 
   const [usuarios, setusuarios] = useState([]);
   const [usuarioseleccionado, setusuarioseleccionado] = useState(null);
-  const [textoGuardado, setTextoGuardado] = useState("");
+  //const [textoGuardado, setTextoGuardado] = useState("");
   const [error, setError] = useState(null);
   const [estadoInput, dispatch] = useReducer(
     reducer,
@@ -66,19 +66,19 @@ const App = () => {
     }
   };
 
-  const limpiarTexto = () => {
+  //const limpiarTexto = () => {
 
-    dispatch({
-      type: "LIMPIAR"
-    });
+   // dispatch({
+   //   type: "LIMPIAR"
+  //  });
 
-  };
+//};
 
-  const guardarTexto = () => {
+  //const guardarTexto = () => {
 
-    setTextoGuardado(estadoInput.texto);
+   // setTextoGuardado(estadoInput.texto);
 
-  };
+//  };
 
   return (
     <div>

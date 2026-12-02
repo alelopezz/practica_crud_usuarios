@@ -11,10 +11,13 @@ const Listado = ({ usuarios, seleccionarUsuario }) => {
             <thead>
               <tr>
                 <th>id</th>
+                <th>Foto</th>
                 <th>Nombre</th>
                 <th>Apellido</th>
                 <th>Edad</th>
                 <th>Email</th>
+                <th>Telefono</th>
+                <th>Ciudad</th>
                 <th>Acciones</th>
                 
               </tr>
@@ -24,10 +27,14 @@ const Listado = ({ usuarios, seleccionarUsuario }) => {
             {usuarios.map((usuario) => (
               <tr key={usuario.id}> 
                 <td>{usuario.id}</td>
+                <td> <img src={usuario.image} alt={usuario.firstName} width="50"/> </td>
                 <td>{usuario.firstName}</td>
                 <td>{usuario.lastName}</td>
                 <td>{usuario.age}</td>
                 <td>{usuario.email}</td>
+                <td>{usuario.phone}</td>
+                <td>{usuario.address.city}</td>
+
                 <td>  <button
                 onClick={() => seleccionarUsuario(usuario)}
               >
