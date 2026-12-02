@@ -16,9 +16,8 @@ const Detalle  = ({ usuario, textoGuardado }) => {
       <p>Apellido:{usuario.lastName}</p>
       <p>Edad:{usuario.age}</p>
       <p>Email:{usuario.email}</p>
-      {/* <p>
-        Comentario: {textoGuardado ? textoGuardado : "Sin nota"}
-      </p> */}
+
+      
     </div>
   );
 }
