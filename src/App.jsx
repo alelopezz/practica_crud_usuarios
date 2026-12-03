@@ -4,10 +4,8 @@ import Listado from "./component/Listado";
 import Detalle from "./component/Detalle";
 import Buscador from "./component/Buscador";
 import UsuarioForm from "./component/UsuarioForm";
-
-
 import './App.css'
-import { usuariosService } from "./services/usuarios.service";
+
 
 const estadoInicial = {
   texto: ""
@@ -97,8 +95,8 @@ const usuariosFiltrados = useMemo(() => {
 
   const handleSubmit= async (formData)=>{
     try {
-      const nuevoUsuario =await usuariosService.create(formData);
-      agregarusuario(nuevoUsuario)
+      await usuariosService.create(formData);
+     
       console.log("usuario creado:",nuevoUsuario)
 
       setErrorform(null)
