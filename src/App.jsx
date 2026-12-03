@@ -1,10 +1,13 @@
 import { useReducer, useState,useMemo } from "react";
-import { useUsuarios } from "./hooks/useUsuarios";
+import { useUsuarios,useUsuario } from "./hooks/useUsuarios";
 import Listado from "./component/Listado";
 import Detalle from "./component/Detalle";
 import Buscador from "./component/Buscador";
+import UsuarioForm from "./component/UsuarioForm";
+
 
 import './App.css'
+import { usuariosService } from "./services/usuarios.service";
 
 const estadoInicial = {
   texto: ""
@@ -20,9 +23,11 @@ const reducer = (estado, accion) => {
   }
 }
 const App = () => {
-  const {usuarios,loading,error}=useUsuarios();
+  const {usuarios,loading,error,agregarusuario}=useUsuarios();
+  const [errorForm,setErrorform]=useState(null);
  //const [usuarios, setusuarios] = useState([]);
   const [usuarioseleccionado, setusuarioseleccionado] = useState(null);
+  const {usuario,loading:loadinDetalle,error:errorDetalle}= useUsuario(usuarioseleccionado)
   //const [textoGuardado, setTextoGuardado] = useState("");
   //const [error, setError] = useState(null);
   const [estadoInput, dispatch] = useReducer(
@@ -90,7 +95,18 @@ const usuariosFiltrados = useMemo(() => {
   );
 }, [usuarios, estadoInput.texto]);
 
+  const handleSubmit= async (formData)=>{
+    try {
+      const nuevoUsuario =await usuariosService.create(formData);
+      agregarusuario(nuevoUsuario)
+      console.log("usuario creado:",nuevoUsuario)
 
+      setErrorform(null)
+    } catch (error) {
+      setErrorform(error.message)
+    }
+
+  };
   return (
     <div>
 
@@ -102,7 +118,10 @@ const usuariosFiltrados = useMemo(() => {
           Error: {error}
         </p>
       )}
-
+    <h2> Nuevo Usuario</h2>
+      {errorForm && <p>Error:{errorForm}...</p>}
+      <UsuarioForm onSubmit={handleSubmit}/> 
+      {/* maneja el envio de datos del formulario */}
     <Buscador
     texto={estadoInput.texto}
     cambiarTexto={cambiarTexto}
@@ -112,14 +131,21 @@ const usuariosFiltrados = useMemo(() => {
 
       <Listado
         usuarios={usuariosFiltrados}
-        seleccionarUsuario={setusuarioseleccionado}
+        seleccionarUsuario={(usuario)=>setusuarioseleccionado(usuario.id)}
       />
 
+      {loadinDetalle && <p>CARGANDO detalle...</p>}
+       {errorDetalle && (
+        <p>
+          Error: {errorDetalle}
+        </p>
+      )}
+      {!loadinDetalle && !errorDetalle && (
       <Detalle
-        usuario={usuarioseleccionado}
-        // textoGuardado={textoGuardado}
+        usuario={usuario}
+       
       />
-
+      )}
     </div>
   );
 }

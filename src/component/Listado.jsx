@@ -33,7 +33,7 @@ const Listado = ({ usuarios, seleccionarUsuario }) => {
                 <td>{usuario.age}</td>
                 <td>{usuario.email}</td>
                 <td>{usuario.phone}</td>
-                <td>{usuario.address.city}</td>
+                <td>{usuario.address?.city}</td>
 
                 <td>  <button
                 onClick={() => seleccionarUsuario(usuario)}
