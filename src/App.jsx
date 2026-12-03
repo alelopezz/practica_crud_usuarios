@@ -1,6 +1,9 @@
-import { useEffect, useReducer, useState } from "react";
+import { useReducer, useState,useMemo } from "react";
+import { useUsuarios } from "./hooks/useUsuarios";
 import Listado from "./component/Listado";
 import Detalle from "./component/Detalle";
+import Buscador from "./component/Buscador";
+
 import './App.css'
 
 const estadoInicial = {
@@ -17,42 +20,42 @@ const reducer = (estado, accion) => {
   }
 }
 const App = () => {
-
-  const [usuarios, setusuarios] = useState([]);
+  const {usuarios,loading,error}=useUsuarios();
+ //const [usuarios, setusuarios] = useState([]);
   const [usuarioseleccionado, setusuarioseleccionado] = useState(null);
   //const [textoGuardado, setTextoGuardado] = useState("");
-  const [error, setError] = useState(null);
+  //const [error, setError] = useState(null);
   const [estadoInput, dispatch] = useReducer(
     reducer,
     estadoInicial
   );
 
-  const getusuarios = async () => {
-    try {
-      const peticion = await fetch(
-        "https://dummyjson.com/users"
-      );
-      if (!peticion.ok) {
-        throw new Error(`Error HTTP: ${peticion.status}`); // si NO esta ok mostramos el
-      }
-      const data = await peticion.json();
+  // const getusuarios = async () => {
+  //   try {
+  //     const peticion = await fetch(
+  //       "https://dummyjson.com/users"
+  //     );
+  //     if (!peticion.ok) {
+  //       throw new Error(`Error HTTP: ${peticion.status}`); // si NO esta ok mostramos el
+  //     }
+  //     const data = await peticion.json();
 
      
-      setusuarios(data.users || []);
-      setError(null);
+  //     setusuarios(data.users || []);
+  //     setError(null);
 
-    } catch (err) {
+  //   } catch (err) {
 
-      console.error("Error al obtener usuarios:", err);
+  //     console.error("Error al obtener usuarios:", err);
 
-      setError(err.message);
-      setusuarios([]);
-    }
-  };
+  //     setError(err.message);
+  //     setusuarios([]);
+  //   }
+  // };
 
-  useEffect(() => {
-    getusuarios();
-  }, []);
+  // useEffect(() => {
+  //   getusuarios();
+  // }, []);
 
   const cambiarTexto = (event) => {
 
@@ -66,24 +69,33 @@ const App = () => {
     }
   };
 
-  //const limpiarTexto = () => {
+  const limpiarTexto = () => {
 
-   // dispatch({
-   //   type: "LIMPIAR"
-  //  });
+    dispatch({
+      type: "LIMPIAR"
+    });
 
-//};
+};
 
   //const guardarTexto = () => {
 
    // setTextoGuardado(estadoInput.texto);
 
 //  };
+const usuariosFiltrados = useMemo(() => {
+  return usuarios.filter(usuario =>
+    usuario.firstName.toLowerCase().includes(
+         estadoInput.texto.toLowerCase()
+    )
+  );
+}, [usuarios, estadoInput.texto]);
+
 
   return (
     <div>
 
       <h1>Dummy Json</h1>
+      {loading && <p>CARGANDO USUARIOS...</p>}
 
       {error && (
         <p>
@@ -91,16 +103,21 @@ const App = () => {
         </p>
       )}
 
-     
+    <Buscador
+    texto={estadoInput.texto}
+    cambiarTexto={cambiarTexto}
+    limpiarTexto={limpiarTexto}
+
+     />
 
       <Listado
-        usuarios={usuarios}
+        usuarios={usuariosFiltrados}
         seleccionarUsuario={setusuarioseleccionado}
       />
 
       <Detalle
         usuario={usuarioseleccionado}
-        textoGuardado={textoGuardado}
+        // textoGuardado={textoGuardado}
       />
 
     </div>

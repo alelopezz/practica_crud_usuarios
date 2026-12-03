@@ -1,4 +1,4 @@
-const Detalle  = ({ usuario, textoGuardado }) => {
+const Detalle  = ({ usuario }) => {
   if (!usuario) {
     return (
       <div>
